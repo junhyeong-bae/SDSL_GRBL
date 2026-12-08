@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDSL Probe Station Control</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div><p class="brand">CAU SDSL</p><h1>Probe Station Control</h1></div>
+    <p id="connection" role="status">접속 키 필요</p>
+  </header>
+  <main>
+    <form id="login" class="panel">
+      <label for="key">장비 PC 터미널에 표시된 접속 키</label>
+      <div class="row"><input id="key" type="password" autocomplete="off" required>
+        <button type="submit">연결</button></div>
+    </form>
+    <p id="message" role="alert" hidden></p>
+    <div id="console" hidden>
+      <section class="overview panel" aria-label="장비 상태">
+        <div><span>GRBL</span><strong id="motion-status"></strong></div>
+        <div><span>NI-DAQ</span><strong id="daq-status"></strong></div>
+        <div><span>HOME / 리미트</span><strong id="references"></strong></div>
+        <button id="logout" type="button">접속 해제</button>
+      </section>
+      <div class="workspace">
+        <section class="panel" aria-labelledby="motion-title">
+          <h2 id="motion-title">모션 · XYZ</h2>
+          <table><thead><tr><th scope="col">좌표 (mm)</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th></tr></thead>
+            <tbody><tr id="machine"><th scope="row">STAGE</th><td>—</td><td>—</td><td>—</td></tr>
+            <tr id="work"><th scope="row">WORK</th><td>—</td><td>—</td><td>—</td></tr></tbody>
+          </table>
+          <div id="motion-fields" class="fields"></div>
+          <div class="actions" id="motion-actions"></div>
+        </section>
+        <section class="panel" aria-labelledby="daq-title">
+          <h2 id="daq-title">NI-DAQ · DC I–V</h2>
+          <p id="measurement"></p>
+          <canvas id="chart" width="640" height="260" role="img" aria-label="명령 전압과 측정 전류 그래프"></canvas>
+          <p id="detail"></p>
+          <div id="daq-fields" class="fields"></div>
+          <div class="actions" id="daq-actions"></div>
+          <div class="actions" id="files"></div>
+        </section>
+      </div>
+      <section class="panel"><h2>이벤트 로그</h2><pre id="log"></pre></section>
+    </div>
+  </main>
+</body>
+</html>

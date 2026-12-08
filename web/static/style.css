@@ -1,0 +1,31 @@
+:root { font-family: system-ui, sans-serif; color: #e9f5f5; background: #0e1d22; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header, main { max-width: 92rem; margin: auto; padding: 1.35rem clamp(1rem, 4vw, 3rem); }
+header { display: flex; gap: 1rem; align-items: center; justify-content: space-between; border-bottom: 1px solid #34535a; }
+h1, h2, .brand { margin: 0; }
+h1 { font-size: clamp(1.5rem, 4vw, 2.6rem); }
+h2 { font-size: 1.18rem; margin-bottom: .8rem; }
+.brand { color: #83ddd0; font-size: .83rem; font-weight: 700; letter-spacing: .13em; }
+.panel { margin-bottom: 1rem; padding: 1rem; border-radius: .7rem; border: 1px solid #34535a; background: #15282e; min-width: 0; }
+.overview, .row, .actions { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.overview { justify-content: space-between; }
+.overview span { display: block; font-size: .83rem; color: #a3c7cc; }
+.workspace { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(10rem,1fr)); gap: .6rem; margin: .8rem 0; }
+label { display: flex; gap: .3rem; flex-direction: column; font-size: .87rem; }
+label.check { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+input, select, button { color: inherit; font: inherit; padding: .4rem .55rem; background: #0e1d22; border: 1px solid #5a7c84; border-radius: .35rem; max-width: 100%; }
+button { cursor: pointer; }
+button:hover:enabled { border-color: #a7f8e8; }
+button:disabled { opacity: .5; cursor: default; }
+button[data-critical] { border-color: #e3ac78; }
+:focus-visible { outline: 2px solid #91ebdc; outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td, th { padding: .42rem; text-align: left; border-bottom: 1px solid #34535a; }
+canvas { display: block; width: 100%; height: auto; background: #0e1d22; border-radius: .35rem; }
+#detail { overflow-wrap: anywhere; color: #b5d0d4; }
+#message { padding: .65rem; border: 1px solid #e3ac78; border-radius: .4rem; color: #ffd7b5; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+@media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
